@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleoSOQ</title>
+<meta name="claude:search" content="One-page business website for CleoSOQ, a proposal and statement of qualifications support service for Texas architecture and engineering firms. It shows what a firm gets, an example score sheet mapped to page counts, the process, a flat first-submittal price, and contact details. Navy ink on pale paper with a yellow highlighter accent, styled like an engineering title block.">
+<meta name="description" content="CleoSOQ helps small Texas architecture and engineering firms answer public-sector RFQs with a statement of qualifications that is compliant, checked and built around the owner's score sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a drawing sheet. Left-aligned columns on a 12-part grid, hairline rules,
+   mono labels like a title block, one highlighter accent that marks what scores. */
+:root {
+  color-scheme: light;
+  --paper: #f3f5f2;
+  --sheet: #ffffff;
+  --ink: #0e2233;
+  --ink-soft: #46586a;
+  --rule: #c8d0d4;
+  --blue: #1d4f7c;
+  --mark: #f4cf3a;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h2 {
+  font-size: clamp(30px, 4.2vw, 46px);
+  font-stretch: 88%;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+p { margin: 0; }
+.mark { background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%); }
+
+/* Header */
+.top {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+.top .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px;
+}
+.brand {
+  font-family: var(--display); font-weight: 800; font-stretch: 110%;
+  font-size: 22px; letter-spacing: 0.01em; text-decoration: none;
+}
+.brand span { background: var(--mark); padding: 0 4px; margin-left: 1px; }
+.nav { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
+.nav a { font-size: 15px; text-decoration: none; color: var(--ink-soft); }
+.nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.btn {
+  display: inline-block; text-decoration: none;
+  font-family: var(--body); font-weight: 600; font-size: 16px;
+  padding: 13px 22px; border-radius: 2px;
+  background: var(--ink); color: #fff; border: 1px solid var(--ink);
+}
+.btn:hover { background: var(--blue); border-color: var(--blue); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+.nav .btn { padding: 9px 16px; font-size: 15px; color: #fff; }
+
+/* Hero */
+.hero { padding: 64px 0 72px; }
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 56px; align-items: start;
+}
+.hero h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  font-stretch: 82%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  margin-top: 18px;
+}
+.hero .lede { margin-top: 26px; font-size: 20px; line-height: 1.5; max-width: 34em; color: var(--ink); }
+.hero .cta { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+.hero .facts {
+  margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--rule);
+  display: flex; gap: 36px; flex-wrap: wrap;
+}
+.facts div { min-width: 120px; }
+.facts b { display: block; font-family: var(--display); font-stretch: 88%; font-size: 24px; font-weight: 700; }
+.facts span { font-size: 14px; color: var(--ink-soft); }
+
+/* Score sheet */
+.sheet {
+  background: var(--sheet); border: 1px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  min-width: 0;
+}
+.sheet-head {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 14px 18px; border-bottom: 1px solid var(--ink);
+}
+.sheet-head strong { font-family: var(--display); font-stretch: 88%; font-size: 18px; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.sheet th, .sheet td { padding: 11px 18px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.sheet th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+.sheet td.n, .sheet th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sheet td.n { font-family: var(--mono); }
+.bar { display: block; height: 8px; background: var(--mark); margin-top: 6px; border: 1px solid var(--ink); }
+.sheet tfoot td { border-bottom: 0; font-weight: 600; background: var(--paper); }
+.sheet-note { padding: 12px 18px; border-top: 1px solid var(--ink); font-size: 13px; color: var(--ink-soft); }
+
+/* Sections */
+section { padding: 76px 0; border-top: 1px solid var(--rule); }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; align-items: end; margin-bottom: 44px; }
+.sec-head p { color: var(--ink-soft); max-width: 36em; }
+.sec-head .label { display: block; margin-bottom: 14px; }
+
+.gets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--ink); background: var(--sheet); }
+.get { padding: 30px 28px 34px; border-right: 1px solid var(--ink); display: flex; flex-direction: column; gap: 14px; }
+.get:last-child { border-right: 0; }
+.get h3 { font-size: 25px; font-stretch: 88%; font-weight: 700; line-height: 1.12; }
+.get p { color: var(--ink-soft); font-size: 16px; }
+.get .label { color: var(--blue); }
+
+/* Process */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; counter-reset: s; }
+.steps li { counter-increment: s; padding: 18px 18px 0 0; border-top: 3px solid var(--ink); position: relative; }
+.steps li::before {
+  content: counter(s, decimal-leading-zero);
+  font-family: var(--mono); font-size: 12px; color: var(--ink-soft); letter-spacing: 0.08em;
+}
+.steps h3 { font-size: 19px; font-stretch: 88%; font-weight: 700; margin-top: 8px; line-height: 1.15; }
+.steps p { font-size: 15px; color: var(--ink-soft); margin-top: 8px; }
+.steps li.yours { border-top-color: var(--mark); }
+
+/* Price */
+.price { background: var(--ink); color: #fff; border-top: 0; }
+.price .wrap { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+.price .label { color: #a9bccb; }
+.price .amount { font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: clamp(72px, 12vw, 132px); line-height: 0.9; margin-top: 14px; letter-spacing: -0.02em; }
+.price .amount small { font-size: 0.2em; font-stretch: 100%; font-weight: 500; letter-spacing: 0; display: block; margin-top: 14px; color: #a9bccb; font-family: var(--body); line-height: 1.4; }
+.price h2 { color: #fff; }
+.price ul { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 12px; }
+.price li { padding-left: 26px; position: relative; color: #dbe4ea; }
+.price li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 14px; height: 6px; background: var(--mark); }
+.price .btn { background: var(--mark); color: var(--ink); border-color: var(--mark); margin-top: 32px; }
+.price .btn:hover { background: #fff; border-color: #fff; }
+.price a:focus-visible { outline-color: var(--mark); }
+
+/* About */
+.about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; }
+.about .body { display: grid; gap: 18px; max-width: 38em; }
+.about .body p:first-child { font-size: 21px; line-height: 1.45; }
+.limits { margin-top: 10px; border: 1px solid var(--rule); background: var(--sheet); padding: 20px 22px; }
+.limits .label { display: block; margin-bottom: 8px; }
+.limits p { font-size: 15.5px; color: var(--ink-soft); }
+
+/* Contact */
+.contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; align-items: start; }
+.block { border: 1px solid var(--ink); background: var(--sheet); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.block div { padding: 18px 22px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.block div:nth-child(2n) { border-right: 0; }
+.block div:nth-last-child(-n+2) { border-bottom: 0; }
+.block .label { display: block; margin-bottom: 6px; }
+.block b { font-family: var(--display); font-stretch: 90%; font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
+.block a { text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--mark); }
+
+footer { border-top: 1px solid var(--rule); padding: 26px 0 40px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ink-soft); }
+
+@media (max-width: 900px) {
+  .hero .wrap, .sec-head, .price .wrap, .about .wrap, .contact .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero { padding: 44px 0 56px; }
+  .gets { grid-template-columns: minmax(0, 1fr); }
+  .get { border-right: 0; border-bottom: 1px solid var(--ink); }
+  .get:last-child { border-bottom: 0; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  section { padding: 56px 0; }
+  .sheet { box-shadow: 5px 5px 0 var(--ink); }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  .nav a:not(.btn) { display: none; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .block { grid-template-columns: minmax(0, 1fr); }
+  .block div { border-right: 0; border-bottom: 1px solid var(--rule) !important; }
+  .block div:last-child { border-bottom: 0 !important; }
+  .sheet th, .sheet td { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Cleo<span>SOQ</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#what-you-get">What you get</a>
+      <a href="#process">Process</a>
+      <a href="#price">Price</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="label">Proposal and SOQ support · Texas A/E firms</span>
+      <h1>Write the SOQ the owner's score sheet <span class="mark">asks for.</span></h1>
+      <p class="lede">CleoSOQ helps small architecture and engineering firms answer public-sector RFQs. Each statement of qualifications is compliant, fact-checked and built around how the owner awards points.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:hello@cleosoq.com?subject=Sample%20SOQ%20request">Ask for the sample SOQ</a>
+        <a class="btn ghost" href="#price">See the first-submittal price</a>
+      </div>
+      <div class="facts">
+        <div><b>$1,500</b><span>flat for the first submittal</span></div>
+        <div><b>1 pursuit</b><span>at a time</span></div>
+        <div><b>Austin, TX</b><span>Texas public owners</span></div>
+      </div>
+    </div>
+
+    <figure class="sheet" style="margin:0" aria-label="Example points map">
+      <div class="sheet-head">
+        <strong>Points map</strong>
+        <span class="label">Illustrative example · 20-page limit</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Evaluation criterion</th><th class="n">Points</th><th class="n">Pages</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Project team qualifications<span class="bar" style="width:100%"></span></td><td class="n">30</td><td class="n">6</td></tr>
+          <tr><td>Relevant project experience<span class="bar" style="width:100%"></span></td><td class="n">30</td><td class="n">6</td></tr>
+          <tr><td>Project approach<span class="bar" style="width:83%"></span></td><td class="n">25</td><td class="n">5</td></tr>
+          <tr><td>Schedule and capacity<span class="bar" style="width:33%"></span></td><td class="n">10</td><td class="n">2</td></tr>
+          <tr><td>Required forms<span class="bar" style="width:17%"></span></td><td class="n">5</td><td class="n">1</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td>Total</td><td class="n">100</td><td class="n">20</td></tr>
+        </tfoot>
+      </table>
+      <figcaption class="sheet-note">A section worth 30 of 100 points gets 6 of your 20 pages. Every pursuit starts with a map like this one built from the owner's own sheet.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="what-you-get">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">What your firm gets</span>
+        <h2>Three documents your team can hold.</h2>
+      </div>
+      <p>Large firms staff a proposal department to produce these on every pursuit. You get the same three on the one submittal in front of you.</p>
+    </div>
+    <div class="gets">
+      <article class="get">
+        <span class="label">Before drafting</span>
+        <h3>A compliance matrix and points map</h3>
+        <p>Every requirement in the solicitation is listed and tracked. Your page count follows the points the owner awards.</p>
+      </article>
+      <article class="get">
+        <span class="label">Before you submit</span>
+        <h3>A scored review</h3>
+        <p>Your draft is scored on the owner's own evaluation sheet. You see the weak sections while there is still time to fix them.</p>
+      </article>
+      <article class="get">
+        <span class="label">Before anything goes out</span>
+        <h3>A signed fact check</h3>
+        <p>Every name, phone number, date and project figure goes on one sheet that your firm signs.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">Process</span>
+        <h2>From the day the RFQ is read to the day you submit.</h2>
+      </div>
+      <p>Your team supplies the technical content and makes every decision. The yellow steps are yours. CleoSOQ runs the rest.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Read the RFQ</h3><p>What the owner requires and how it will score you.</p></li>
+      <li><h3>Matrix and points map</h3><p>What must be answered and how many pages each part earns.</p></li>
+      <li class="yours"><h3>Technical input</h3><p>Your team's people, projects and approach.</p></li>
+      <li><h3>Draft and scored review</h3><p>CleoSOQ drafts the non-technical sections and scores the full draft.</p></li>
+      <li class="yours"><h3>Fact check and sign-off</h3><p>Your firm confirms every fact and signs the sheet.</p></li>
+      <li><h3>Submit and debrief</h3><p>You submit. CleoSOQ asks the owner for a debrief afterward.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <div>
+      <span class="label">The first submittal</span>
+      <div class="amount">$1,500<small>Flat fee for one pursuit from start to submittal.</small></div>
+    </div>
+    <div>
+      <h2>One price agreed before work starts.</h2>
+      <ul>
+        <li>Compliance matrix and points map</li>
+        <li>Drafting of the non-technical sections</li>
+        <li>Scored review on the owner's evaluation sheet</li>
+        <li>Fact-check sheet for your firm to sign</li>
+        <li>Debrief request to the owner after selection</li>
+      </ul>
+      <a class="btn" href="mailto:hello@cleosoq.com?subject=First%20submittal">Email hello@cleosoq.com</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <span class="label" style="display:block;margin-bottom:14px">About</span>
+      <h2>A one-person practice with a proposal department's process.</h2>
+    </div>
+    <div class="body">
+      <p>CleoSOQ is a one-person practice in Austin. It takes one pursuit at a time and follows the same steps a large firm's proposal department would.</p>
+      <p>CleoSOQ is new and does not claim past clients. Ask for the sample statement of qualifications and judge the work before you commit.</p>
+      <div class="limits">
+        <span class="label">What CleoSOQ does not do</span>
+        <p>Your firm keeps three things: InDesign layout, meetings with the owner before the solicitation and interview coaching in the room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <span class="label" style="display:block;margin-bottom:14px">Contact</span>
+      <h2>Have an RFQ on your desk?</h2>
+      <p style="margin-top:16px;color:var(--ink-soft);max-width:30em">Send the solicitation number and the due date. You will get a plain answer on whether CleoSOQ can help in the time left.</p>
+    </div>
+    <div class="block">
+      <div><span class="label">Email</span><b><a href="mailto:hello@cleosoq.com">hello@cleosoq.com</a></b></div>
+      <div><span class="label">Ask for</span><b>The sample SOQ</b></div>
+      <div><span class="label">Based in</span><b>Austin, Texas</b></div>
+      <div><span class="label">Serves</span><b>Texas A/E firms</b></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CleoSOQ · Austin, Texas</span>
+    <span>hello@cleosoq.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
