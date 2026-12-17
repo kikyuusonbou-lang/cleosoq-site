@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CleoSOQ</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="claude:search" content="One-page business website for CleoSOQ, a proposal and statement of qualifications support service for Texas architecture and engineering firms. It shows what a firm gets, an example score sheet mapped to page counts, the process, a flat first-submittal price, and contact details. Navy ink on pale paper with a yellow highlighter accent, styled like an engineering title block.">
 <meta name="description" content="CleoSOQ helps small Texas architecture and engineering firms answer public-sector RFQs with a statement of qualifications that is compliant, checked and built around the owner's score sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,10 +70,12 @@ p { margin: 0; }
   gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px;
 }
 .brand {
-  font-family: var(--display); font-weight: 800; font-stretch: 110%;
-  font-size: 22px; letter-spacing: 0.01em; text-decoration: none;
+  font-family: var(--display); font-weight: 700; font-stretch: 80%;
+  font-size: 27px; letter-spacing: 0.01em; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 9px; line-height: 1;
 }
-.brand span { background: var(--mark); padding: 0 4px; margin-left: 1px; }
+.brand svg { width: 24px; height: 29px; flex: none; }
+.brand span { color: var(--blue); }
 .nav { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
 .nav a { font-size: 15px; text-decoration: none; color: var(--ink-soft); }
 .nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
@@ -216,7 +219,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Cleo<span>SOQ</span></a>
+    <a class="brand" href="#top" aria-label="CleoSOQ"><svg viewBox="0 0 56 68" aria-hidden="true"><path d="M4 4H38L52 18V64H4Z" fill="#fff" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M38 4V18H52" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M15 40L25 50L42 29" fill="none" stroke="#1d4f7c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Cleo<span>SOQ</span></b></a>
     <nav class="nav" aria-label="Sections">
       <a href="#what-you-get">What you get</a>
       <a href="#process">Process</a>
